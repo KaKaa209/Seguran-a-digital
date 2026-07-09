@@ -11,34 +11,73 @@
 <body>
     <section class="conteudo">
         <div class="conteudo-titulo">
-            <img src="unlock.svg" alt="cadeado fechado">
+            <img src="unlock.svg" alt="cadeado fechado" class="conteudo-titulo__icone">
             <h2 class="titulo-principal">Gerador de senhas</h2>
             <h3 class="titulo-secundario">Gere instantaneamente uma senha aleatória e segura</h3>
         </div>
+
         <div class="conteudo-senha">
             <label for="senha">Senha</label>
-            <input name="senha" type="text" id="campo-senha">
+            <div class="conteudo-senha__linha">
+                <input name="senha" type="text" id="campo-senha" readonly>
+                <div class="conteudo-senha__acoes">
+                    <button type="button" id="btn-copiar" class="acao-botao" title="Copiar senha" aria-label="Copiar senha">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                    <button type="button" id="btn-gerar" class="acao-botao" title="Gerar nova senha" aria-label="Gerar nova senha">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <p class="conteudo-senha__aviso" id="aviso-copiado" aria-live="polite"></p>
         </div>
+
         <div class="parametro">
             <h3 class="parametro-titulo">Personalize sua senha</h3>
             <div class="parametro-coluna__senha">
                 <div class="parametro-senha">
                     <h4 class="parametro-senha__titulo">Número de caracteres</h4>
                     <div class="parametro-senha-botoes">
-                        <button class="parametro-senha__botao">-</button>
-                        <p class="parametro-senha__texto">12</p>
-                        <button class="parametro-senha__botao">+</button>
+                        <button type="button" class="parametro-senha__botao" id="btn-diminuir">-</button>
+                        <p class="parametro-senha__texto" id="numero-caracteres">12</p>
+                        <button type="button" class="parametro-senha__botao" id="btn-aumentar">+</button>
                     </div>
-                </div>               
+                </div>
                 <div class="parametro-senha">
                     <h4 class="parametro-senha__titulo">Características da senha</h4>
+                    <div class="parametro-senha__opcoes">
+                        <label class="parametro-senha__opcao">
+                            <input type="checkbox" id="opcao-maiusculas" checked>
+                            Letras maiúsculas (A-Z)
+                        </label>
+                        <label class="parametro-senha__opcao">
+                            <input type="checkbox" id="opcao-minusculas" checked>
+                            Letras minúsculas (a-z)
+                        </label>
+                        <label class="parametro-senha__opcao">
+                            <input type="checkbox" id="opcao-numeros" checked>
+                            Números (0-9)
+                        </label>
+                        <label class="parametro-senha__opcao">
+                            <input type="checkbox" id="opcao-simbolos">
+                            Símbolos (!@#$%)
+                        </label>
+                    </div>
                 </div>
                 <div class="parametro-senha">
                     <h4 class="parametro-senha__titulo">Força da senha</h4>
+                    <div class="forca-senha">
+                        <div class="forca-senha__barra">
+                            <div class="forca-senha__preenchimento" id="forca-preenchimento"></div>
+                        </div>
+                        <p class="forca-senha__texto" id="forca-texto">Forte</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
